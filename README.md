@@ -107,15 +107,9 @@ The heap grows via `sbrk()` in 64 KiB chunks. We never shrink — glibc doesn't 
 
 ## Benchmarks
 
-Numbers below are placeholders — run `make bench` on your machine and update.
+Run `make bench` for local numbers. The harness compares mini-allocator against glibc on small-alloc churn, large blocks, and mixed-size LIFO workloads.
 
-| Workload                | mini      | glibc     |
-|-------------------------|----------:|----------:|
-| small alloc churn (32B) |   ~?? M/s |   ~?? M/s |
-| large blocks (64 KiB)   |   ~?? M/s |   ~?? M/s |
-| mixed sizes LIFO        |   ~?? M/s |   ~?? M/s |
-
-Take results with a grain of salt: glibc is heavily tuned for multithreaded workloads, while mini-allocator is single-threaded by design. On hot, single-threaded paths the gap is small; on contended workloads glibc wins comfortably.
+Take results with a grain of salt: glibc is heavily tuned for multithreaded workloads, while mini-allocator is single-threaded by design.
 
 ## Architecture
 
